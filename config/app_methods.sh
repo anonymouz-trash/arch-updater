@@ -189,7 +189,14 @@ clean_arch(){
             rm -rfv ~/.cache/yay/*
         fi
 	fi
+	if [[ ${app_flatpak} == "1" ]]; then
+		read -p 'Do you want to remove unused flatpak packages ? [y/N] ' input
+        if [[ ${input} == "y" ]]; then
+            flatpak uninstall --unused
+        fi
+    fi
 	clear
+	draw_logo
 	cache_size=$(du -sh ~/.cache)
     paccache_size=$(du -sh /var/cache/pacman/pkg)
     echo
