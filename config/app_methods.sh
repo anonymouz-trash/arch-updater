@@ -190,9 +190,11 @@ clean_arch(){
         fi
 	fi
 	if [[ ${app_flatpak} == "1" ]]; then
+        echo
 		read -p 'Do you want to remove unused flatpak packages ? [y/N] ' input
         if [[ ${input} == "y" ]]; then
             flatpak uninstall --unused
+            sleep 2
         fi
     fi
 	clear
