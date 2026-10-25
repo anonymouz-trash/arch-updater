@@ -1,24 +1,4 @@
 #!/usr/bin/env bash
-#
-# update-check.sh
-#
-# Prüft auf verfügbare Pacman- und (optional) AUR-Updates, ohne root-Rechte
-# und ohne die echte Paketdatenbank anzufassen.
-#
-# - Offizielle Repos: nutzt `checkupdates` aus pacman-contrib. Das Tool
-#   synct sich intern per `fakeroot` eine Kopie der DB nach
-#   $XDG_CACHE_HOME/checkupdates (bzw. ~/.cache/checkupdates) und vergleicht
-#   dagegen. Kein sudo, kein Anfassen von /var/lib/pacman.
-# - AUR: `yay -Qua` (oder paru/pikaur), braucht ohnehin keinen fakeroot-Trick,
-#   da es nur gegen die AUR-RPC-API vergleicht.
-# - Flatpak: `flatpak remote-ls --updates`, nur falls flatpak installiert ist.
-#   Vorher `flatpak update --appstream` zum stillen Refresh der Metadaten,
-#   damit das Ergebnis nicht auf veraltetem Cache basiert.
-#
-# Exit codes:
-#   0 = keine Updates
-#   1 = Updates gefunden
-#   2 = Fehler (z.B. checkupdates fehlt)
 
 set -euo pipefail
 
@@ -33,11 +13,9 @@ aur_updates=""
 flatpak_updates=""
 
 if command -v checkupdates >/dev/null 2>&1; then
-    # checkupdates gibt exit 2 zurück, wenn keine Updates da sind - das ist
-    # kein Fehlerfall für uns, daher `|| true`.
     pacman_updates="$(checkupdates 2>>"$LOG_FILE" || true)"
 else
-    echo "checkupdates nicht gefunden (pacman-contrib installiert?)" >>"$LOG_FILE"
+    echo "checkupdates not found (pacman-contrib installed?)" >>"$LOG_FILE"
 fi
 
 if command -v yay >/dev/null 2>&1; then
@@ -74,19 +52,15 @@ flatpak_count=0
 total=$((pacman_count + aur_count + flatpak_count))
 
 if (( total > 0 )); then
-    msg="$total Update(s) verfügbar (Pacman: $pacman_count, AUR: $aur_count, Flatpak: $flatpak_count)"
+    msg="$total Update(s) available (Pacman: $pacman_count, AUR: $aur_count, Flatpak: $flatpak_count)"
     echo "$msg"
     if [[ "$NOTIFY" == "1" ]] && command -v notify-send >/dev/null 2>&1; then
-        # -t 0: kein Timeout, bleibt sichtbar + landet zuverlässig im
-        #       Plasma-Benachrichtigungsverlauf statt nach ein paar
-        #       Sekunden spurlos zu verschwinden.
-        # -u critical: wird nicht automatisch weggeräumt.
-        notify-send -a "update-check" -u critical -t 0 \
+        notify-send -a "update-check" -u normal -t 5000 \
             -i software-update-available \
-            "Updates verfügbar" "$msg"
+            "Updates abailable" "$msg"
     fi
     exit 1
 else
-    echo "System ist aktuell."
+    echo "System is up-to-date."
     exit 0
 fi

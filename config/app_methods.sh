@@ -99,10 +99,10 @@ update_arch(){
     clear
     draw_logo
     echo -e "\n${white}[+] ${blue}Updating ${system_os}... ${nocolor}\n"
-    sleep 2
+
     echo -e "${white}[+] ${blue}...standard packages using pacman ${nocolor}\n"
     sudo pacman -Syu
-    sleep 2
+
 	if [[ ${app_yay} == "1" ]]; then
         echo -e "${white}[+] ${blue}...AUR packages using yay ${nocolor}\n"
         yay -Syu
@@ -119,7 +119,7 @@ update_mirrorlist(){
 	clear
 	draw_logo
 	echo -e "\n${white}[+] ${blue}Updating ${system_os} mirrorlist with reflector... ${nocolor}\n"
-	sleep 2
+
 	if ! command -v reflector &> /dev/null ; then
         sudo pacman -S reflector rsync
         sudo systemctl enable reflector.timer --now
@@ -149,7 +149,7 @@ clean_arch(){
 	echo -e "\n${white}[+] ${blue}Cleaning ${system_os}...${nocolor}\n"
     cache_size=$(du -sh ~/.cache)
     paccache_size=$(du -sh /var/cache/pacman/pkg)
-    sleep 2
+
 	echo -e "${cyan} Size of current user's cache: ${nocolor}  ${cache_size}\n"
 	echo -e "${cyan} Size of pacman cache:         ${nocolor}  ${paccache_size}\n"
     echo
@@ -194,7 +194,6 @@ clean_arch(){
 		read -p 'Do you want to remove unused flatpak packages ? [y/N] ' input
         if [[ ${input} == "y" ]]; then
             flatpak uninstall --unused
-            sleep 2
         fi
     fi
 	clear

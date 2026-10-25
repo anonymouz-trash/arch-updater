@@ -4,8 +4,6 @@ opt_chaotic(){
     clear
     draw_logo
     echo -e "\n${white}[+] ${blue}Installing or updating Chaotic AUR repository...${nocolor}\n"
-	sleep 2
-
     if [ "$(pacman -Qe chaotic-keyring 2> /dev/null | wc -l)" -ge 1 ] ; then
         read -p "Already installed! Do you want to (r)emove it? [r/N] " input
         if [[ ${input} == "r" ]]; then
@@ -35,7 +33,7 @@ opt_cachyos(){
     clear
     draw_logo
     echo -e "\n${white}[+] ${blue}Installing or updating CachyOS repository...${nocolor}\n"
-    sleep 2
+
     cd ~/.cache/arch-updater
     if [ "$(pacman -Qe cachyos-keyring 2> /dev/null | wc -l)" -ge 1 ] ; then
         read -p "Already installed! Do you want to (r)emove it? [r/N] " input
@@ -55,7 +53,7 @@ opt_packages(){
     clear
     draw_logo
     echo -e "\n${white}[+] ${blue}Installing additional packages...${nocolor}\n"
-    sleep 2
+
 
     read -p 'Do you want to edit pacman package list before installing? [y/N] ' input
     if [[ ${input} == "y" ]]; then
@@ -91,7 +89,7 @@ opt_archgaming(){
     clear
     draw_logo
     echo -e "\n${white}[+] ${blue}Launching archgaming script...${nocolor}\n"
-    sleep 2
+
     cd ~/.cache/arch-updater
     if [ -d archgaming ]; then
         cd archgaming
@@ -134,7 +132,7 @@ opt_nsl(){
     draw_logo
     echo -e "\n${white}[+] ${blue}Launch NonSteamLaunchers On Steam Deck...${nocolor}\n"
     echo -e "${white}Don't worry this also works on Desktops. ;-)${nocolor}"
-    sleep 2
+
     cd ~/.cache/arch-updater
     if [ -d NonSteamLaunchers-On-Steam-Deck ]; then
         cd NonSteamLaunchers-On-Steam-Deck
@@ -153,7 +151,7 @@ opt_fonts(){
     clear
     draw_logo
     echo -e "\n${white}[+] ${blue}Installing additional Windows fonts...${nocolor}\n"
-	sleep 2
+
     if [[ ${app_yay} == "0" ]]; then
             install_yay
     fi
@@ -168,7 +166,7 @@ opt_wireguard(){
     draw_logo
     echo -e "\n${white}[+] ${blue}Copy wireguard activate/deactivate script in /usr/local/sbin/wireguard-vpn${nocolor}\n"
     echo -e "${white}    Don't forget to put your wireguard profile in /etc/wireguard as wg0.conf${nocolor}\n"
-	sleep 2
+
     if [ -f /usr/local/sbin/wireguard-vpn ]; then
         read -p 'Wireguard scripts already exists! Do you want to remove it? [y/N] ' input
         if [[ ${input} == "y" ]]; then
@@ -193,7 +191,7 @@ opt_fan-profile(){
     clear
     draw_logo
     echo -e "\n${white}[+] ${blue}Add show-fan-profile script in /usr/local/bin...${nocolor}\n"
-	sleep 2
+
     if [ -f /usr/local/bin/show-fan-profile ]; then
         read -p 'Show-fan-profile script already exists! Do you want to remove it? [y/N] ' input
         if [[ ${input} == "y" ]]; then
@@ -210,7 +208,7 @@ opt_iptables(){
     clear
     draw_logo
     echo -e "\n${white}[+] ${blue}Add preconfigured iptables ruleset script to /etc/iptables...${nocolor}\n"
-    sleep 2
+
     if grep -qx "# Do not delete this file or edit this first comment! It is from arch-updater!" /etc/iptables/iptables.rules ; then
         read -p 'Iptables ruleset already exists! Do you want to remove it? [y/N] ' input
         if [[ ${input} == "y" ]]; then

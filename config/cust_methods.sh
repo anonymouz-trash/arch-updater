@@ -66,7 +66,7 @@ cust_grub_arch_silence(){
     clear
     draw_logo
     echo -e "\n${white}[+] ${blue}Installing or updating Arch Silence GRUB theme...${nocolor}\n"
-    sleep 2
+
     if [ "$(pacman -Qe grub 2> /dev/null | wc -l)" -ge 1 ] ; then
         if [ -d "/boot/grub/themes/arch-silence_black-blue" ] || [ -d "/boot/grub/themes/arch-silence_black-red" ]; then
             read -p "Do you want to (r)emove it? [y/N] " input
@@ -101,7 +101,7 @@ cust_reversal(){
     clear
     draw_logo
     echo -e "\n${white}[+] ${blue}Installing or updating Reversal icon theme...${nocolor}"
-    sleep 2
+
 
     _cust_reversal_install(){ ./install.sh -a -t all; }
     _cust_reversal_uninstall(){ ./install.sh -u; }
@@ -119,7 +119,7 @@ cust_gtk_fluent(){
     clear
     draw_logo
     echo -e "\n${white}[+] ${blue}Installing or updating Fluent GTK theme...${nocolor}"
-    sleep 2
+
 
     _cust_gtk_fluent_install(){
         if [[ ${de,,} =~ "kde" ]]; then
@@ -143,7 +143,7 @@ cust_kde_fluent(){
     clear
     draw_logo
     echo -e "\n${white}[+] ${blue}Installing or updating Fluent KDE theme...${nocolor}"
-    sleep 2
+
 
     _cust_kde_fluent_install(){
         ./install.sh --theme all --round
@@ -167,7 +167,7 @@ cust_gtk_lavanda(){
     clear
     draw_logo
     echo -e "\n${white}[+] ${blue}Installing or updating Lavanda GTK theme...${nocolor}"
-    sleep 2
+
 
     _cust_gtk_lavanda_install(){
         if [[ ${de,,} =~ "kde" ]]; then
@@ -191,7 +191,7 @@ cust_kde_lavanda(){
     clear
     draw_logo
     echo -e "\n${white}[+] ${blue}Installing or updating Lavanda KDE theme...${nocolor}"
-    sleep 2
+
 
     _cust_kde_lavanda_install(){
         ./install.sh
@@ -215,7 +215,7 @@ cust_gtk_layan(){
     clear
     draw_logo
     echo -e "\n${white}[+] ${blue}Installing or updating Layan GTK theme...${nocolor}"
-    sleep 2
+
 
     _cust_gtk_layan_install(){
         if [[ ${de,,} =~ "kde" ]]; then
@@ -239,7 +239,7 @@ cust_kde_layan(){
     clear
     draw_logo
     echo -e "\n${white}[+] ${blue}Installing or updating Layan KDE theme...${nocolor}"
-    sleep 2
+
 
     _cust_kde_layan_install(){
         ./install.sh
@@ -266,7 +266,7 @@ cust_gtk_whitesur(){
     if [[ ${de,,} =~ "gnome" ]]; then
         echo -e "\n${white}[+] ${blue}!!!${nocolor} Please use background pictures without spaces in the filename ${blue}!!!${nocolor}"
     fi
-    sleep 2
+
 
     _cust_gtk_whitesur_install(){
         if [[ ${de,,} =~ "gnome" ]]; then
@@ -294,7 +294,7 @@ cust_kde_whitesur(){
     clear
     draw_logo
     echo -e "\n${white}[+] ${blue}Installing or updating WhiteSur KDE theme...${nocolor}"
-    sleep 2
+
 
     _cust_kde_whitesur_install(){
         ./install.sh --opaque
@@ -318,7 +318,7 @@ cust_bibata(){
     clear
     draw_logo
     echo -e "\n${white}[+] ${blue}Installing or updating Bibata cursor theme...${nocolor}\n"
-	sleep 2
+
 	if [[ ${app_yay} == "0" ]]; then
         install_yay
 	fi
@@ -339,10 +339,10 @@ cust_fastfetch(){
     clear
     draw_logo
     echo -e "\n${white}[+] ${blue}Installing / Removing fastfetch...${nocolor}\n"
-	sleep 2
+
 	if [ "$(pacman -Qe bash | wc -l)" -ge 1 ] || [ "$(pacman -Qe zsh | wc -l)" -ge 1 ] ; then
         echo -e "\n${white}[+] ${cyan}Neither BASH or ZSH are installed, aborting...${nocolor}\n"
-        sleep 2
+
     else
         if [ "$(pacman -Qe fastfetch | wc -l)" -ge 1 ]; then
             read -p "Already installed! Do you want to (r)emove it? [r/N] " input
