@@ -15,8 +15,10 @@ app_home=$HOME
 # Get the directory from which the script is started
 # This is useful if you plan to start the script via global hotkey
 # because of the assets and the the use of relative paths
-app_pwd=$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )
-cd "${app_pwd}"
+SCRIPT_PATH="$(readlink -f "${BASH_SOURCE[0]}")"
+SCRIPT_DIR="$(dirname "$SCRIPT_PATH")"
+SCRIPT_ARGS=("$@")
+cd ${SCRIPT_DIR}
 
 ### Include required functions
 for f in ./config/{app_functions,app_methods,cust_methods,opt_methods}.sh; do
@@ -147,6 +149,7 @@ while true; do
                  ;;
          esac
          ;;
+      u) update_script ;;
       q)
          echo "Bye"
          exit 0

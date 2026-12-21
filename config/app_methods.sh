@@ -297,7 +297,7 @@ show_env_vars(){
 
   [ Script ]
 
-  Script path     = ${app_pwd}
+  Script path     = ${SCRIPT_DIR}
 
 ========================================================================
 EOF
