@@ -305,14 +305,6 @@ EOF
     read -p "Press any key to resume ..."
 }
 
-check_script_update(){
-    clear
-    draw_logo
-    echo -e "\n${white}[+] ${blue}Checking Git for updates...${nocolor}\n"
-    git pull
-    read -p "Press any key to resume ..."
-}
-
 install_update_checker(){
     clear
     draw_logo

@@ -113,7 +113,7 @@ while true; do
          case $choice in
              1) set_reflector ;;
              2) show_env_vars ;;
-             3) check_script_update ;;
+             3) update_script ;;
              4) show_inst_pkg_official ;;
              5) show_inst_pkg_aur ;;
              6) install_update_checker ;;
@@ -149,7 +149,6 @@ while true; do
                  ;;
          esac
          ;;
-      u) update_script ;;
       q)
          echo "Bye"
          exit 0

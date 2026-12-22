@@ -164,26 +164,61 @@ opt_fonts(){
 opt_wireguard(){
     clear
     draw_logo
-    echo -e "\n${white}[+] ${blue}Copy wireguard activate/deactivate script in /usr/local/sbin/wireguard-vpn${nocolor}\n"
-    echo -e "${white}    Don't forget to put your wireguard profile in /etc/wireguard as wg0.conf${nocolor}\n"
-
-    if [ -f /usr/local/sbin/wireguard-vpn ]; then
-        read -p 'Wireguard scripts already exists! Do you want to remove it? [y/N] ' input
-        if [[ ${input} == "y" ]]; then
-            sudo rm -v /usr/local/sbin/wireguard-vpn
-            sudo rm -v /etc/NetworkManager/conf.d/dns.conf
-            sudo systemctl disable --now systemd-resolved.service
-            sudo pacman -Rsnc systemd-resolvconf wireguard-tools
+    echo -e "\n${white}[+] ${blue}Copy wireguard activate/deactivate script to ${app_home}/local/bin/wireguard-vpn${nocolor}\n"
+    cd ${SCRIPT_DIR}
+    if [ -f "${app_home}/.local/bin/wireguard-vpn" ]; then
+        read -r -p 'WireGuard script already exists! Do you want to remove it? [y/N] ' input
+        if [[ "${input}" == "y" ]]; then
+            # Bring the VPN down first if it is currently active
+            if nmcli -t -f NAME connection show --active | grep -qxF "WireGuard VPN"; then
+                nmcli connection down id "WireGuard VPN"
+            fi
+            # Remove the NetworkManager connection (only if it exists)
+            if nmcli -t -f NAME connection show | grep -qxF "WireGuard VPN"; then
+                nmcli connection delete id "WireGuard VPN"
+                echo -e "${white}[+] ${blue}NetworkManager connection removed${nocolor}"
+            else
+                echo -e "${white}[+] ${blue}No NetworkManager connection named 'WireGuard VPN' found${nocolor}"
+            fi
+            # Remove the toggle script
+            rm -v "${app_home}/.local/bin/wireguard-vpn"
+            rm -v "${app_home}/.local/share/applications/wireguard-vpn.desktop"
+            rm -v "${app_home}/Desktop/wireguard-vpn.desktop"
+            # Optionally remove the PATH line that the installer added to .bashrc
+            path_line='export PATH="$HOME/.local/bin:$PATH"'
+            if grep -qxF "${path_line}" "${app_home}/.bashrc" 2>/dev/null; then
+                echo
+                read -r -p 'Also remove the ~/.local/bin PATH entry from .bashrc? [y/N] ' input
+                if [[ "${input}" == "y" || "${input}" == "Y" ]]; then
+                    cp "${app_home}/.bashrc" "${app_home}/.bashrc.bak"
+                    grep -vxF "${path_line}" "${app_home}/.bashrc.bak" > "${app_home}/.bashrc"
+                    echo -e "${white}[+] ${blue}PATH entry removed (backup: ${app_home}/.bashrc.bak)${nocolor}"
+                fi
+            fi
         fi
     else
-        if ! pacman -Qi systemd-resolvconf wireguard-tools &> /dev/null ; then
-            sudo pacman -S systemd-resolvconf wireguard-tools
+        echo
+        read -p "Please provide wg0.conf in import folder of the script and press any key to continue ..."
+        echo
+        if [ -f ./import/wg0.conf ]; then
+            nmcli connection import type wireguard file ./import/wg0.conf
+            nmcli connection modify wg0 connection.id "WireGuard VPN"
+            mkdir -p "${app_home}/.local/bin"
+            cp -v ./assets/opt_wireguard-vpn.sh ${app_home}/.local/bin/wireguard-vpn
+            cp -v ./assets/opt_wireguard-vpn.desktop ${app_home}/.local/share/applications
+            cp -v ./assets/opt_wireguard-vpn.desktop ${app_home}/Desktop
+            # Make sure ~/.local/bin is in PATH for interactive shells
+            if ! grep -qs '\.local/bin' "${app_home}/.bashrc"; then
+                echo 'export PATH="$HOME/.local/bin:$PATH"' >> "${app_home}/.bashrc"
+                echo
+                echo -e "${white}[+] ${blue}Added ~/.local/bin to PATH in ${app_home}/.bashrc${nocolor}"
+            fi
+        else
+            echo
+            echo -e "\n${red}[+] ${white}./import/wg0.conf not found! Start again.${nocolor}\n"
         fi
-        sudo cp ./assets/opt_wireguard-vpn.sh /usr/local/sbin/wireguard-vpn
-        sudo cp ./assets/opt_wireguard-dns.conf /etc/NetworkManager/conf.d/dns.conf
     fi
     echo
-    echo -e "\n${white}[+] ${blue}Reboot your system to let ${white}systemd-resolved & NetworkManager${blue} load properly${nocolor}\n"
     read -p "Press any key to resume ..."
 }
 

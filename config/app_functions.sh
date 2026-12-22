@@ -120,11 +120,10 @@ draw_main_menu() {
 
   4) >> Customization
   5) >> Optimizations & Tweaks
+
   6) >> Settings / Environment
 
   7) Credits
-
-  u) Check for updates
 
   q) Exit
 
@@ -185,7 +184,7 @@ draw_opt_menu() {
     7) Install iptables with preconfigured ruleset
 
   [ Global hotkey scripts ]
-    8) Copy wireguard scripts to /usr/local/sbin
+    8) Copy wireguard script to ~/.local/bin
     9) Copy fan-profile script to /usr/local/bin (only ASUS laptops!)
 
   b) Back
