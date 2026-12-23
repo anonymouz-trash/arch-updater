@@ -277,6 +277,7 @@ opt_isomount(){
     clear
     draw_logo
     echo -e "\n${white}[+] ${blue}Add/Remove mount ISO option to right-click context menu in Dolphin.${nocolor}\n"
+    cd ${SCRIPT_DIR}
     if [ -f "${app_home}/.local/bin/iso-mount" ]; then
         read -r -p 'Context menu entry already exists! Do you want to remove it? [y/N] ' input
         if [[ "${input}" == "y" ]]; then
