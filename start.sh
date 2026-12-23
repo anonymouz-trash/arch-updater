@@ -92,6 +92,7 @@ while true; do
              7) opt_iptables ;;
              8) opt_wireguard ;;
              9) opt_fan-profile ;;
+            10) opt_isomount ;;
              b)
                  continue
                  ;;

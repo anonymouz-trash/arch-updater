@@ -186,6 +186,7 @@ draw_opt_menu() {
   [ Global hotkey scripts ]
     8) Copy wireguard script to ~/.local/bin
     9) Copy fan-profile script to /usr/local/bin (only ASUS laptops!)
+   10) Add "ISO mount / unmount" right-click option to Dolphin
 
   b) Back
   q) Exit
