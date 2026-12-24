@@ -281,6 +281,57 @@ show_inst_pkg_aur(){
     read -p "Press any key to resume ..."
 }
 
+show_inst_pkg_flatpak() {
+    clear
+    draw_logo
+
+    if ! command -v flatpak >/dev/null 2>&1; then
+        echo "Flatpak is not installed."
+        read -n 1 -s -r -p "Press any key to resume ..."
+        return 1
+    fi
+
+    local pkglist
+    # All arguments are application IDs to exclude from the list
+    pkglist=$(LC_ALL=C.UTF-8 flatpak list --app --columns=application,size,description |
+        awk -F'\t' -v skip="$*" '
+        BEGIN {
+            n = split(skip, s, /[[:space:]]+/)
+            for (i = 1; i <= n; i++) exclude[s[i]] = 1
+        }
+        $1 != "" && !($1 in exclude) {
+            # Split size into number and unit (flatpak uses a non-breaking space)
+            num = $2 + 0
+            unit = $2
+            gsub(/[^A-Za-z]/, "", unit)
+
+            # Flatpak reports decimal units, convert to MiB like the pacman version
+            if (unit == "kB")      bytes = num * 1000
+            else if (unit == "MB") bytes = num * 1000 * 1000
+            else if (unit == "GB") bytes = num * 1000 * 1000 * 1000
+            else if (unit == "TB") bytes = num * 1000 * 1000 * 1000 * 1000
+            else                   bytes = num
+
+            printf "%.2f\t%s\t%s\n", bytes / 1048576, $1, $3
+        }' | sort -t$'\t' -k1,1n)
+
+    if [ -z "$pkglist" ]; then
+        echo "No suitable Packets found."
+        read -n 1 -s -r -p "Press any key to resume ..."
+        return
+    fi
+
+    printf "%-15s %-45s %s\n" "Size (MB)" "Packet" "Description"
+    printf '%s\n' "------------------------------------------------------------------------------------------"
+
+    while IFS=$'\t' read -r size name desc; do
+        printf "%-15s %-45s %s\n" "$size" "$name" "$desc"
+    done <<< "$pkglist"
+
+    echo
+    read -n 1 -s -r -p "Press any key to resume ..."
+}
+
 show_env_vars(){
     clear
     draw_logo

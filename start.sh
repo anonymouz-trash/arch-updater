@@ -117,7 +117,8 @@ while true; do
              3) update_script ;;
              4) show_inst_pkg_official ;;
              5) show_inst_pkg_aur ;;
-             6) install_update_checker ;;
+             6) show_inst_pkg_flatpak ;;
+             7) install_update_checker ;;
              b)
                  continue
                  ;;

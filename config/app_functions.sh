@@ -211,7 +211,11 @@ draw_settings_menu() {
 
     4) Show installed packages from official repos
     5) Show installed packages from AUR (Arch User Repository)
-    6) Install / Remove (user) systemd updates checker
+    6) Show installed packages from Flatpak
+
+  [ Updates ]
+
+    7) Install / Remove (user) systemd updates checker
 
   b) Back
   q) Exit
